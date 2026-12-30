@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TheCloudLearnMart — Online Shopping for Docker Nerds</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('partials-header') %>
+
+  <div class="hero-banner">
+    <div class="hero-text">
+      <h1>TheCloudLearnMart Deals</h1>
+      <p>Everything you need to survive a 3am container outage — shipped in O(1).</p>
+    </div>
+  </div>
+
+  <main class="page-shell">
+    <% if (q) { %>
+      <p class="results-note"><%= products.length %> results for "<%= q %>"</p>
+    <% } %>
+
+    <div class="product-grid">
+      <% products.forEach(function(p) { %>
+        <div class="product-card">
+          <a class="product-image-link" href="/product/<%= p.id %>">
+            <div class="product-image"><span><%= p.emoji %></span></div>
+          </a>
+          <% if (p.badge) { %><div class="product-badge"><%= p.badge %></div><% } %>
+          <a class="product-title" href="/product/<%= p.id %>"><%= p.name %></a>
+          <div class="product-rating">
+            <%- include('partials-stars', { rating: p.rating }) %>
+            <span class="review-count"><%= p.reviews.toLocaleString() %></span>
+          </div>
+          <div class="product-price-row">
+            <span class="price-symbol">$</span><span class="price-whole"><%= p.price.toFixed(2) %></span>
+            <% if (p.originalPrice) { %><span class="price-strike">$<%= p.originalPrice.toFixed(2) %></span><% } %>
+          </div>
+          <% if (p.prime) { %><div class="prime-badge">✔ CloudLearn Prime — FREE delivery</div><% } %>
+          <form method="POST" action="/cart/add/<%= p.id %>">
+            <input type="hidden" name="qty" value="1">
+            <button type="submit" class="btn-add-cart">Add to Cart</button>
+          </form>
+        </div>
+      <% }); %>
+    </div>
+
+    <% if (products.length === 0) { %>
+      <p class="no-results">No results. Try clearing your search or picking a different category.</p>
+    <% } %>
+  </main>
+
+  <%- include('partials-footer') %>
+</body>
+</html>

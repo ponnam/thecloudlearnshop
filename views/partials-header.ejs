@@ -1,0 +1,35 @@
+<header class="topnav">
+  <a class="logo" href="/">
+    <span class="logo-emoji">🐳</span>
+    <span class="logo-text">TheCloudLearn<span class="logo-accent">mart</span></span>
+  </a>
+
+  <div class="deliver">
+    <div class="deliver-label">Deliver to</div>
+    <div class="deliver-value">📍 Your Cluster</div>
+  </div>
+
+  <form class="search-bar" action="/" method="GET">
+    <input type="text" name="q" placeholder="Search TheCloudLearnMart" value="<%= typeof q !== 'undefined' ? q : '' %>">
+    <button type="submit" aria-label="Search">🔍</button>
+  </form>
+
+  <div class="account">
+    <div class="account-label">Hello, sign in</div>
+    <div class="account-value">Account &amp; Orders</div>
+  </div>
+
+  <a class="cart" href="/cart">
+    <span class="cart-icon">🛒</span>
+    <span class="cart-count"><%= cartCount %></span>
+    <span class="cart-label">Cart</span>
+  </a>
+</header>
+
+<nav class="subnav">
+  <a href="/" class="subnav-item <%= (typeof activeCat === 'undefined' || activeCat === '') ? 'active' : '' %>">All</a>
+  <% categories.forEach(function(c) { %>
+    <a href="/?cat=<%= encodeURIComponent(c) %>" class="subnav-item <%= (typeof activeCat !== 'undefined' && activeCat === c) ? 'active' : '' %>"><%= c %></a>
+  <% }); %>
+  <span class="subnav-deal">🔥 Today's Deals</span>
+</nav>

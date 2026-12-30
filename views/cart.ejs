@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Cart — TheCloudLearnMart</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('partials-header', { q: '', activeCat: '' }) %>
+
+  <main class="page-shell cart-page">
+    <div class="cart-layout">
+      <div class="cart-items-panel">
+        <h1>Shopping Cart</h1>
+        <% if (items.length === 0) { %>
+          <p class="empty-cart">Your TheCloudLearnMart cart is empty. <a href="/">Go find some merch &rsaquo;</a></p>
+        <% } else { %>
+          <hr>
+          <% items.forEach(function(i) { %>
+            <div class="cart-row">
+              <a href="/product/<%= i.id %>" class="cart-row-image"><span><%= i.emoji %></span></a>
+              <div class="cart-row-details">
+                <a href="/product/<%= i.id %>" class="cart-row-title"><%= i.name %></a>
+                <% if (i.prime) { %><div class="prime-badge small">✔ CloudLearn Prime</div><% } %>
+                <div class="cart-row-actions">
+                  <form method="POST" action="/cart/update/<%= i.id %>" class="qty-form">
+                    <label>Qty:</label>
+                    <select name="qty" onchange="this.form.submit()">
+                      <% for (var n = 1; n <= 10; n++) { %>
+                        <option value="<%= n %>" <%= n === i.qty ? 'selected' : '' %>><%= n %></option>
+                      <% } %>
+                    </select>
+                  </form>
+                  <span class="divider">|</span>
+                  <form method="POST" action="/cart/remove/<%= i.id %>">
+                    <button type="submit" class="link-btn">Delete</button>
+                  </form>
+                </div>
+              </div>
+              <div class="cart-row-price">$<%= i.lineTotal.toFixed(2) %></div>
+            </div>
+            <hr>
+          <% }); %>
+          <form method="POST" action="/cart/clear" class="clear-cart-form">
+            <button type="submit" class="link-btn">Clear cart</button>
+          </form>
+        <% } %>
+      </div>
+
+      <% if (items.length > 0) { %>
+        <aside class="order-summary">
+          <p class="summary-subtotal">Subtotal (<%= items.reduce(function(s,i){return s+i.qty;}, 0) %> items): <strong>$<%= subtotal.toFixed(2) %></strong></p>
+          <form method="POST" action="/checkout">
+            <button type="submit" class="btn-buy-now wide">Proceed to Checkout</button>
+          </form>
+        </aside>
+      <% } %>
+    </div>
+  </main>
+
+  <%- include('partials-footer') %>
+</body>
+</html>

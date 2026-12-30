@@ -1,0 +1,8 @@
+<%
+  var full = Math.floor(rating);
+  var half = (rating - full) >= 0.5;
+  var starsHtml = '';
+  for (var i = 0; i < full; i++) starsHtml += '★';
+  if (half) starsHtml += '✬';
+  for (var i = full + (half ? 1 : 0); i < 5; i++) starsHtml += '☆';
+%><span class="stars" title="<%= rating %> out of 5 stars"><%- starsHtml %></span>

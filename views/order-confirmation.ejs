@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order Placed — TheCloudLearnMart</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('partials-header', { q: '', activeCat: '' }) %>
+
+  <main class="page-shell order-confirmation">
+    <div class="confirmation-box">
+      <h1>✅ Order placed, thanks!</h1>
+      <p>This is a demo checkout — no payment was taken and nothing actually ships. It exists purely to show the full Docker-container lifecycle of a request, from "Add to Cart" through "checkout."</p>
+      <p>Order #: <strong><%= orderNumber %></strong></p>
+      <p>Order total: <strong>$<%= subtotal.toFixed(2) %></strong></p>
+      <a class="btn-buy-now" href="/">Continue Shopping</a>
+    </div>
+  </main>
+
+  <%- include('partials-footer') %>
+</body>
+</html>
